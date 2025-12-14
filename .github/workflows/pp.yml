@@ -1,0 +1,26 @@
+name: PoC - download-artifact version proof
+
+on:
+  workflow_dispatch:
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Upload test artifact
+        run: echo test > test.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: poc
+          path: test.txt
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: poc
+
+      - name: Locate resolved version
+        run: |
+          find "$RUNNER_WORKSPACE/_actions/actions/download-artifact" -maxdepth 1 -type d
